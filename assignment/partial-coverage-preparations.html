@@ -1,0 +1,942 @@
+<title>Partial Coverage Preparation Plates</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, written like a technical reference a prosthodontist would keep
+   IDEA a dental laboratory drawing set: each preparation is an engineering plate with phantom lines for the original tooth, red hatching for what the bur removes, balloons, dimensions and a title block
+   PICTURE plate 1, a maxillary premolar three-quarter crown drawn in three views on a blueprint-cobalt sheet
+   COLOUR white ground, cobalt (blueprint and articulating paper blue) dominant, articulating-paper red for every reduction, enamel ivory and dentin ochre inside the drawings
+   TYPE Archivo (drafting lettering, condensed for drawing labels) + Source Sans 3
+   LAYOUT laptop: title and abstract across the top, three views full width beneath, title block under them; phone: title, then each view stacked, key after */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0f26);--ink:light-dark(#11142c,#eceffd);--muted:light-dark(#4a4f6e,#aab1d8);
+--rule:light-dark(#d6dbee,#283166);--band:light-dark(#1d3dd4,#1a2ea3);--cobalt:light-dark(#1d3dd4,#8ea1ff);
+--red:light-dark(#d01f2a,#ff6169);--soft:light-dark(#f2f4ff,#121839);
+--sheet:var(--bg);--line:var(--ink);--edge:#1b1f3b;
+--enamel:#f6f0e1;--tint:#fbe3df;--deep:#f1bdb7;--dentin:#ecd197;--pulp:#ec8b90;--gum:light-dark(#f4b6ac,#b8736b);
+--cut:light-dark(#d01f2a,#ff6169);--cutbg:light-dark(#fff0f0,#2b1426);--comp:#a9c6ff;--ids:#e09a12}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.06;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;font-stretch:104%}
+h3{font-size:clamp(24px,2.6vw,30px);font-weight:800}
+h4{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px));
+--sheet:var(--band);--line:#fff;--edge:#fff;--enamel:#2e4de3;--tint:#3f5ff0;--deep:#6a85ff;--dentin:#2540cc;--pulp:#142792;--gum:#1830ae;--cut:#ff9aa0;--cutbg:#2443d8;--rule:rgba(255,255,255,.35)}
+.top{display:grid;gap:20px 40px}
+.hero h1{font-size:clamp(32px,4.6vw,58px);font-weight:800;font-stretch:106%;max-width:17ch}
+.abstract{font-size:17px;color:#e6eaff;max-width:60ch}
+.abstract strong{color:#fff}
+.frame{margin-top:clamp(24px,3vw,36px);border:1.5px solid rgba(255,255,255,.85);outline:1px solid rgba(255,255,255,.35);outline-offset:5px}
+.views{display:grid;gap:1px;background:var(--rule);grid-template-columns:minmax(0,1fr)}
+.views>*{background:var(--sheet)}
+.views figure{margin:0;padding:10px 10px 12px;display:flex;flex-direction:column}
+.views svg{width:100%;height:auto;display:block;aspect-ratio:320/340}
+.views figcaption{font:600 15px/1.35 Archivo,sans-serif;font-stretch:92%;color:var(--line);padding:8px 4px 0;border-top:1px solid var(--rule);margin-top:4px}
+.key{padding:16px 18px}
+.key dl{margin:0;display:grid;gap:8px}
+.key dl>div{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.key dt{width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font:800 12px Archivo,sans-serif}
+.key dd{margin:0;font-size:15px;line-height:1.4}
+.conv{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
+.conv span{display:inline-flex;align-items:center;gap:8px}
+.conv svg{width:34px;height:14px;flex:none}
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--line)}
+.tb>div{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tb small{display:block;font:500 13px Archivo,sans-serif;opacity:.8}
+.tb b{font:700 15px/1.3 Archivo,sans-serif;display:block}
+.fld{display:block;min-height:1.3em;outline:none;border-bottom:1px dashed rgba(127,127,160,.6);font:700 15px/1.3 Archivo,sans-serif}
+.fld:empty::before{content:attr(data-ph);opacity:.6;font-weight:500}
+.fld:focus{border-bottom-style:solid}
+.hspec{display:grid;gap:28px;margin-top:clamp(28px,3vw,40px);color:#eef1ff}
+.hspec h4{color:#fff}
+.hspec ol,.spec ol{margin:0;padding-left:22px}
+.hspec li,.spec li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%}
+.rt th{text-align:left;font-weight:600;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.rt td{text-align:right;font:700 16px Archivo,sans-serif;white-space:nowrap;padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.plate .rt td{color:var(--cobalt)}
+.idx{border-bottom:1px solid var(--rule);padding-block:18px}
+.idx ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:1240px}
+.idx a{display:inline-block;padding:7px 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font:600 15px Archivo,sans-serif}
+.idx a:hover{background:var(--ink);color:var(--bg)}
+.idx a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lede{display:grid;gap:12px 48px;margin-bottom:28px;align-items:end}
+.lede p{color:var(--muted);max-width:62ch;margin:0}
+.two{display:grid;gap:28px}
+.pros li::marker{content:"+  ";color:var(--cobalt);font-weight:800}
+.cons li::marker{content:"–  ";color:var(--red);font-weight:800}
+.pros,.cons{padding-left:22px;margin:0}
+.pros li,.cons li{margin-bottom:8px}
+.range{margin-top:22px;padding:18px 20px;background:var(--soft)}
+.rrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) max-content;gap:12px;align-items:center;margin-top:10px}
+.track{position:relative;height:22px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/10% 100%;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.track i{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.rrow b{font:700 16px Archivo,sans-serif;white-space:nowrap}
+.src{font-size:14px;color:var(--muted);margin-top:10px}
+.princ{display:grid;gap:16px 32px;margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
+.princ div{border-left:3px solid var(--cobalt);padding-left:14px}
+.princ p{margin:0;font-size:16px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.cov th,.cov td{padding:10px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle;font-size:15.5px}
+.cov thead th{font:700 14px Archivo,sans-serif;border-bottom:2px solid var(--ink)}
+.cov td:first-child{font-weight:700}
+.cov .grp td{font:800 15px Archivo,sans-serif;color:var(--cobalt);padding-top:20px;border-bottom:1.5px solid var(--cobalt)}
+.dots{display:inline-grid;grid-template-columns:repeat(5,22px);gap:4px;text-align:center}
+.dots span{font:600 11px Archivo,sans-serif;color:var(--muted)}
+.d{width:18px;height:18px;border-radius:50%;border:1.8px solid var(--cobalt);margin:0 auto 2px;display:block}
+.d.f{background:var(--cobalt)}
+.d.p{background:linear-gradient(90deg,var(--cobalt) 50%,transparent 50%)}
+.d.n{border-color:var(--rule)}
+.dleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:12px}
+.dleg span{display:inline-flex;gap:6px;align-items:center}
+.dleg .d{display:inline-block;margin:0;width:14px;height:14px}
+.gl{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);grid-template-columns:minmax(0,1fr)}
+.gl>div{background:var(--bg);padding:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.gl svg{width:96px;height:auto;display:block}
+.gl h4{margin-bottom:4px}
+.gl p{font-size:15px;margin:0;color:var(--muted);line-height:1.45}
+.plate{padding-top:clamp(28px,3.5vw,48px);margin-top:clamp(28px,3.5vw,48px);border-top:3px solid var(--ink)}
+.plate:first-of-type{margin-top:0}
+.ph{display:grid;gap:10px 40px;margin-bottom:22px;align-items:end}
+.ph p{margin:0;color:var(--muted);max-width:64ch}
+.ph .no{font:700 15px Archivo,sans-serif;color:var(--red);display:block;margin-bottom:6px}
+.pbody{display:grid;gap:28px}
+.sheet{border:1.5px solid var(--ink)}
+.sheet .tb{border-top-color:var(--ink)}
+.spec{display:grid;gap:24px;align-content:start}
+.spec .note{background:var(--soft);padding:14px 16px;font-size:16px;border-left:3px solid var(--red)}
+.spec .note p:last-child{margin:0}
+.thick .rrow{grid-template-columns:minmax(0,11em) minmax(0,1fr) max-content}
+.route{display:grid;gap:24px;margin-top:8px}
+.q{background:var(--ink);color:var(--bg);padding:16px 18px;font:700 17px/1.35 Archivo,sans-serif}
+.q small{display:block;font:500 14px/1.4 "Source Sans 3",sans-serif;opacity:.85;margin-top:6px}
+.lanes{display:grid;gap:24px}
+.lane h4{font-size:20px;padding:12px 0;border-bottom:3px solid var(--cobalt)}
+.lane.c h4{border-color:var(--red)}
+.lane ol{list-style:none;margin:0;padding:0;position:relative}
+.lane li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:4px 16px;padding:14px 0 14px 26px;border-bottom:1px solid var(--rule);position:relative}
+.lane li::before{content:"";position:absolute;left:5px;top:20px;width:12px;height:12px;border-radius:50%;border:3px solid var(--cobalt);background:var(--bg)}
+.lane.c li::before{border-color:var(--red)}
+.lane ol::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--rule)}
+.lane li span{color:var(--muted);font-size:16px}
+.lane li b{font:700 16px Archivo,sans-serif;text-align:right}
+.lane li a{text-decoration-color:var(--rule);text-underline-offset:3px}
+.err td,.err th{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;font-size:16px}
+.err thead th{font:700 14px Archivo,sans-serif;border-bottom:2px solid var(--ink)}
+.err td:first-child{font-weight:700}
+.qz{display:grid;gap:20px}
+.score{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:20px}
+.score b{font:800 32px Archivo,sans-serif;color:var(--cobalt)}
+.qa{border:1.5px solid var(--ink);padding:18px}
+.qa h4{font-size:17px;line-height:1.35;margin-bottom:12px}
+.qa .opts{display:grid;gap:8px}
+button{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);padding:10px 14px;text-align:left;cursor:pointer;min-height:44px;border-radius:4px}
+button:hover{border-color:var(--ink)}
+button.ok{border-color:var(--cobalt);background:color-mix(in srgb,var(--cobalt) 14%,var(--bg));font-weight:700}
+button.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg));text-decoration:line-through}
+button:disabled{cursor:default}
+.qa .ex{margin-top:12px;font-size:15.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:10px}
+.reset{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.refs{columns:2 420px;column-gap:48px;font-size:15.5px;padding-left:22px;margin:0}
+.refs li{margin-bottom:10px;break-inside:avoid}
+.foot{background:var(--band);color:#fff}
+.foot p{margin:0;max-width:70ch;color:#e6eaff}
+svg text{font:600 13px/1 Archivo,sans-serif;font-stretch:86%;fill:var(--line);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+svg .tk{stroke:none;font-weight:800;font-size:12px;font-stretch:100%}
+.hb{fill:var(--cutbg)}.hl{stroke:var(--cut);stroke-width:1.5}
+.enam{fill:var(--enamel)}.surf{fill:var(--tint)}.dent{fill:var(--dentin)}.pulp{fill:var(--pulp)}.gum{fill:var(--gum)}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.7;stroke-linejoin:round}
+.ph{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:14 3 3 3 3 3}
+.thin{fill:none;stroke:var(--edge);stroke-width:1.1;opacity:.7}
+.hid{fill:none;stroke:var(--edge);stroke-width:1.3;stroke-dasharray:5 4}
+.ax{stroke:var(--line);stroke-width:1;stroke-dasharray:18 4 3 4;opacity:.85}
+.arr{stroke:var(--line);stroke-width:1.6}
+.co{fill:none;stroke:var(--edge);stroke-width:8;stroke-linecap:round}
+.ci{fill:none;stroke:var(--deep);stroke-width:5;stroke-linecap:round}
+.deepf{fill:var(--deep);stroke:var(--edge);stroke-width:1.2}
+.pin{fill:var(--edge)}
+.ids{fill:none;stroke:var(--ids);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.comp{fill:var(--comp);stroke:var(--edge);stroke-width:1}
+.plan{fill:none;stroke:var(--cut);stroke-width:2.2;stroke-dasharray:6 4}
+.dm{stroke:var(--line);stroke-width:1.1}.ld{stroke:var(--line);stroke-width:.9;opacity:.7}.ah,.pt{fill:var(--line)}
+.tg{fill:var(--sheet);stroke:var(--line);stroke-width:1.4}
+@media(min-width:600px){
+.views{grid-template-columns:repeat(2,minmax(0,1fr))}
+.views .key{grid-column:1/-1}
+.views.three .key{grid-column:auto}
+.tb{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px){
+.top,.lede,.ph{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.hspec{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
+.two,.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.princ{grid-template-columns:repeat(5,minmax(0,1fr))}
+.qz{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tb{grid-template-columns:repeat(6,minmax(0,1fr))}
+.gl{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1000px){
+.views.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.views.three .key{grid-column:1/-1}
+.views.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.views.three .key dl,.views.four .key dl{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:28px}
+}
+@media(min-width:1140px){
+.pbody{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.plate.wide .pbody{grid-template-columns:minmax(0,1fr)}
+.plate.wide .spec{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+table{font-size:13px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:flex;justify-content:space-between;gap:14px;border:0!important;padding:4px 0!important;text-align:right!important}
+.stack td::before{content:attr(data-l);font-weight:600;color:var(--muted);text-align:left;flex:none;max-width:45%}
+.stack td:first-child{font-size:17px;text-align:left!important}
+.stack td:first-child::before{content:none}
+.cov .grp td{justify-content:flex-start}
+.lane li{grid-template-columns:minmax(0,1fr)}
+.lane li b{text-align:left}
+.gl>div{grid-template-columns:72px minmax(0,1fr)}
+.gl svg{width:72px}
+}
+@media print{
+.hero,.foot,.d,.views>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.idx,.score button,.reset{display:none}
+.plate,.qa,.gl>div,.lane li,tr{break-inside:avoid}
+.qa .ex{display:block!important}
+.hero{margin-top:0}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div class="top">
+   <h1>Advanced tooth preparation designs for partial coverage restorations</h1>
+   <div class="abstract">
+    <p>A partial coverage restoration keeps the strongest, best-looking wall of the tooth and gives up some retention in exchange. <strong>Every design in this assignment wins that retention back with one specific feature</strong>: a groove, an offset, a box, a pinhole, or a bond to enamel and sealed dentin.</p>
+    <p>Eight preparations are drawn as laboratory plates, from the classic cast three-quarter crown to bonded ceramic overlays and veneers.</p>
+   </div>
+  </div>
+
+  <div class="frame">
+   <div class="views three" data-views="h1,h2,h3">
+    <div class="key">
+     <dl>
+      <div><dt>A</dt><dd>Proximal groove, about 1 mm deep, parallel to the long axis</dd></div>
+      <div><dt>B</dt><dd>Occlusal offset joining the grooves across the buccal cusp</dd></div>
+      <div><dt>C</dt><dd>Contra-bevel protecting the buccal cusp tip</dd></div>
+      <div><dt>D</dt><dd>Functional cusp bevel on the lingual (supporting) cusp</dd></div>
+      <div><dt>E</dt><dd>Lingual chamfer, supragingival</dd></div>
+     </dl>
+     <div class="conv">
+      <span><svg viewBox="0 0 34 14"><line x1="0" y1="7" x2="34" y2="7" class="ph"/></svg>Original contour</span>
+      <span><svg viewBox="0 0 34 14"><defs><pattern id="lgh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hb"/><line x1="0" y1="0" x2="0" y2="6" class="hl"/></pattern></defs><rect width="34" height="14" fill="url(#lgh)"/></svg>Tooth removed</span>
+      <span><svg viewBox="0 0 34 14"><rect width="34" height="14" class="surf"/><rect width="34" height="14" class="edge"/></svg>Prepared surface</span>
+      <span><svg viewBox="0 0 34 14"><line x1="0" y1="7" x2="34" y2="7" class="hid"/></svg>Hidden line</span>
+      <span><svg viewBox="0 0 34 14"><line x1="0" y1="7" x2="34" y2="7" class="ax"/></svg>Axis</span>
+     </div>
+    </div>
+   </div>
+   <div class="tb">
+    <div><small>Plate</small><b>1 of 8</b></div>
+    <div><small>Tooth and design</small><b>Maxillary first premolar, three-quarter crown</b></div>
+    <div><small>Student</small><span class="fld" contenteditable="true" spellcheck="false" data-k="name" data-ph="Type your name"></span></div>
+    <div><small>Student number</small><span class="fld" contenteditable="true" spellcheck="false" data-k="id" data-ph="Type your ID"></span></div>
+    <div><small>Course</small><span class="fld" contenteditable="true" spellcheck="false" data-k="course" data-ph="Fixed prosthodontics"></span></div>
+    <div><small>Supervisor and date</small><span class="fld" contenteditable="true" spellcheck="false" data-k="sup" data-ph="Supervisor, date"></span></div>
+   </div>
+  </div>
+
+  <div class="hspec">
+   <div>
+    <h4>Reduction</h4>
+    <table class="rt">
+     <tr><th>Buccal cusp, lingual incline</th><td>1.0 mm</td></tr>
+     <tr><th>Lingual (functional) cusp</th><td>1.5 mm</td></tr>
+     <tr><th>Lingual axial wall, chamfer</th><td>about 0.5 mm</td></tr>
+     <tr><th>Groove depth</th><td>about 1 mm</td></tr>
+     <tr><th>Total occlusal convergence</th><td>about 6°</td></tr>
+    </table>
+   </div>
+   <div>
+    <h4>Sequence</h4>
+    <ol>
+     <li>Occlusal reduction with depth cuts, following both cusp inclines.</li>
+     <li>Functional cusp bevel on the lingual cusp.</li>
+     <li>Lingual axial reduction ending in a chamfer above the gingiva.</li>
+     <li>Proximal reduction with a thin tapered diamond, stopping short of the buccal line angles.</li>
+     <li>Proximal grooves (tapered carbide such as a 169L), aligned with the long axis, just lingual to the buccal-proximal line angles.</li>
+     <li>Flares buccal to each groove, then the occlusal offset joining them, then the contra-bevel.</li>
+    </ol>
+   </div>
+   <div>
+    <h4>Why it works</h4>
+    <p>With no buccal wall, the casting would rotate lingually off the tooth. The two grooves block that rotation, and their shared path of withdrawal makes them work as a pair. The offset fills with a bar of gold that ties the grooves together and stops the thin buccal margin from flexing under load.</p>
+    <p style="margin:0">Indicated on maxillary premolars and canines with an intact, caries-free buccal surface and a crown long enough for grooves of useful length.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="idx band" aria-label="Sections">
+ <ul>
+  <li><a href="#principles">Principles</a></li>
+  <li><a href="#coverage">Coverage map</a></li>
+  <li><a href="#features">Retention features</a></li>
+  <li><a href="#p2">Seven-eighths crown</a></li>
+  <li><a href="#p3">Proximal half crown</a></li>
+  <li><a href="#p4">Pin-modified ¾ crown</a></li>
+  <li><a href="#p5">Gold MOD onlay</a></li>
+  <li><a href="#p6">Bonded overlay</a></li>
+  <li><a href="#p7">Occlusal veneer</a></li>
+  <li><a href="#p8">Laminate veneers</a></li>
+  <li><a href="#choose">Choosing</a></li>
+  <li><a href="#errors">Errors</a></li>
+  <li><a href="#check">Self-check</a></li>
+  <li><a href="#refs">References</a></li>
+ </ul>
+</nav>
+
+<main>
+<section class="band" id="principles">
+ <div class="wrap">
+  <div class="lede">
+   <h2>Leaving a wall intact is the whole point</h2>
+   <p>Partial coverage restorations cover part of the clinical crown and leave at least one sound axial wall, usually the facial one, untouched. Margins sit above the gingiva, where they can be cleaned, inspected and finished.</p>
+  </div>
+  <div class="two">
+   <div>
+    <h4>What partial coverage gives the patient</h4>
+    <ul class="pros">
+     <li>Less tooth removed, so less risk to the pulp.</li>
+     <li>Supragingival margins that are easy to keep healthy.</li>
+     <li>Seating can be checked directly, because much of the margin is visible and accessible.</li>
+     <li>The untouched wall keeps its natural colour and contour.</li>
+     <li>Pulp vitality can still be tested through intact enamel.</li>
+    </ul>
+   </div>
+   <div>
+    <h4>What it asks of the operator</h4>
+    <ul class="cons">
+     <li>Less retention and resistance than a complete crown, so the features must be cut precisely.</li>
+     <li>Grooves must share one path of withdrawal; a small misalignment stops the casting seating.</li>
+     <li>Cast designs can show a line of gold at the mesial or buccal edge.</li>
+     <li>Not suited to high caries risk, short or thin crowns, or a facial wall that itself needs changing.</li>
+     <li>Adhesive designs depend on enamel and on strict isolation.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="range">
+   <h4>How much tooth each approach takes, anterior teeth</h4>
+   <div class="rrow"><span>Veneer preparations</span><div class="track"><i style="left:3%;width:27%;background:var(--cobalt)"></i></div><b>about 3–30%</b></div>
+   <div class="rrow"><span>Complete crowns</span><div class="track"><i style="left:63%;width:9%;background:var(--red)"></i></div><b>about 63–72%</b></div>
+   <p class="src">Share of coronal tooth structure removed, scale 0–100%. Edelhoff and Sorensen, J Prosthet Dent 2002.</p>
+  </div>
+  <div class="princ">
+   <div><h4>Preserve tooth</h4><p>Cover only what is diseased, weak or needed for retention.</p></div>
+   <div><h4>Retain and resist</h4><p>Replace the missing wall with grooves, boxes, pins, offsets or a bond.</p></div>
+   <div><h4>Be durable</h4><p>Give the material its minimum thickness, most of all over functional cusps.</p></div>
+   <div><h4>Seal the margin</h4><p>Chamfers and bevels for gold; butt joints for bonded ceramics.</p></div>
+   <div><h4>Protect the gingiva</h4><p>Keep margins supragingival and contours natural.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="coverage" style="background:var(--soft)">
+ <div class="wrap">
+  <div class="lede">
+   <h2>Which surfaces each design covers</h2>
+   <p>Each row is one preparation. The five circles stand for the occlusal or incisal surface, mesial, distal, buccal or facial, and lingual. The cast designs are retained by geometry; the adhesive designs need very little.</p>
+  </div>
+  <div class="scroll">
+   <table class="cov stack">
+    <thead><tr><th>Design</th><th>Coverage</th><th>Retention from</th><th>Typical reduction</th><th>Margin</th><th>Material</th></tr></thead>
+    <tbody id="covBody"></tbody>
+   </table>
+  </div>
+  <div class="dleg"><span><i class="d f"></i>Covered</span><span><i class="d p"></i>Partly covered</span><span><i class="d n"></i>Left intact</span><span>O occlusal or incisal, M mesial, D distal, B buccal or facial, L lingual</span></div>
+ </div>
+</section>
+
+<section class="band" id="features">
+ <div class="wrap">
+  <div class="lede">
+   <h2>Twelve features that replace a missing wall</h2>
+   <p>The plates below are built from these parts. Each sketch shows the tooth before (dashed outline) and after (solid), with the removed tooth hatched in red.</p>
+  </div>
+  <div class="gl" id="gloss"></div>
+ </div>
+</section>
+
+<section class="band" id="plates" style="padding-top:0">
+ <div class="wrap">
+
+  <article class="plate" id="p2">
+   <div class="ph">
+    <div><span class="no">Plate 2 of 8</span><h3>Seven-eighths crown, maxillary first molar</h3></div>
+    <p>A three-quarter crown that also wraps the distobuccal cusp. Only the mesial half of the buccal surface stays uncovered, so the gold is hidden while the distal half, often carious or carrying a connector, is fully covered.</p>
+   </div>
+   <div class="pbody">
+    <div class="sheet">
+     <div class="views" data-views="p2o,p2b">
+      <div class="key"><dl>
+       <div><dt>A</dt><dd>Buccal groove placed at the buccal developmental groove, where the coverage ends</dd></div>
+       <div><dt>B</dt><dd>Mesial proximal groove, parallel to groove A</dd></div>
+       <div><dt>C</dt><dd>Mesiobuccal surface left intact, edged with a contra-bevel</dd></div>
+       <div><dt>D</dt><dd>Distal and lingual chamfer</dd></div>
+       <div><dt>E</dt><dd>Functional cusp bevel on the lingual cusps</dd></div>
+      </dl></div>
+     </div>
+    </div>
+    <div class="spec">
+     <div><h4>Reduction</h4><table class="rt">
+      <tr><th>Buccal cusps</th><td>1.0 mm</td></tr>
+      <tr><th>Lingual cusps with bevel</th><td>1.5 mm</td></tr>
+      <tr><th>Axial walls, chamfer</th><td>about 0.5 mm</td></tr>
+      <tr><th>Grooves</th><td>about 1 mm deep</td></tr>
+     </table></div>
+     <div><h4>Key steps</h4><ol>
+      <li>Reduce the occlusal surface and bevel the lingual cusps.</li>
+      <li>Reduce the distal, lingual and distobuccal surfaces to a chamfer.</li>
+      <li>Cut the buccal groove first, then the mesial groove parallel to it.</li>
+      <li>Flare both grooves, then contra-bevel the mesiobuccal cusp edge.</li>
+     </ol></div>
+     <div class="note"><p>Good choice for a maxillary molar abutment of a fixed partial denture when the mesiobuccal surface is sound and visible in the smile.</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="plate" id="p3">
+   <div class="ph">
+    <div><span class="no">Plate 3 of 8</span><h3>Proximal half crown, tilted mandibular second molar</h3></div>
+    <p>A three-quarter crown turned 90 degrees so that the distal surface is the one left uncovered. It lets a mesially tipped molar serve as a bridge abutment without cutting deep into its distal surface to line it up with the other abutment.</p>
+   </div>
+   <div class="pbody">
+    <div class="sheet">
+     <div class="views" data-views="p3b,p3o">
+      <div class="key"><dl>
+       <div><dt>A</dt><dd>Buccal and lingual grooves (or boxes), parallel to the bridge's path of withdrawal, not to the tilted long axis</dd></div>
+       <div><dt>B</dt><dd>Chamfer on the mesial, buccal and lingual surfaces</dd></div>
+       <div><dt>C</dt><dd>Sound distal surface left intact, with an offset along the distal marginal ridge</dd></div>
+      </dl></div>
+     </div>
+    </div>
+    <div class="spec">
+     <div><h4>Reduction</h4><table class="rt">
+      <tr><th>Occlusal, non-functional</th><td>1.0 mm</td></tr>
+      <tr><th>Buccal (functional) cusps</th><td>1.5 mm</td></tr>
+      <tr><th>Axial walls, chamfer</th><td>about 0.5 mm</td></tr>
+     </table></div>
+     <div><h4>Selection</h4><ol>
+      <li>The distal surface must be caries-free, with low caries risk.</li>
+      <li>Tilt must be moderate; severe tipping is better uprighted orthodontically first.</li>
+      <li>Grooves follow the path of the anterior abutment preparation.</li>
+     </ol></div>
+     <div class="note"><p>Alternatives for the same problem are a telescope crown with a coping, or a non-rigid connector in the bridge.</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="plate" id="p4">
+   <div class="ph">
+    <div><span class="no">Plate 4 of 8</span><h3>Pin-modified three-quarter crown, maxillary canine</h3></div>
+    <p>On anterior teeth the lingual surface is thin and the grooves are short, so a pinhole in the cingulum adds the retention the grooves cannot. The labial enamel, and the smile, are untouched.</p>
+   </div>
+   <div class="pbody">
+    <div class="sheet">
+     <div class="views" data-views="p4l,p4s">
+      <div class="key"><dl>
+       <div><dt>A</dt><dd>Proximal grooves and cingulum wall, both parallel to the incisal two-thirds of the labial surface</dd></div>
+       <div><dt>B</dt><dd>Incisal offset, a V-shaped groove just lingual to the incisal edge, joining the grooves</dd></div>
+       <div><dt>C</dt><dd>Ledge and pinhole in the cingulum, about 2 mm deep and 0.6–0.7 mm wide</dd></div>
+       <div><dt>D</dt><dd>Lingual chamfer, supragingival</dd></div>
+      </dl></div>
+     </div>
+    </div>
+    <div class="spec">
+     <div><h4>Reduction</h4><table class="rt">
+      <tr><th>Lingual concavity</th><td>about 0.7 mm</td></tr>
+      <tr><th>Pinhole depth</th><td>about 2 mm</td></tr>
+      <tr><th>Pinhole diameter</th><td>0.6–0.7 mm</td></tr>
+     </table></div>
+     <div><h4>Key steps</h4><ol>
+      <li>Reduce the lingual concavity with a small wheel diamond, following the anatomy.</li>
+      <li>Cut the cingulum wall and chamfer.</li>
+      <li>Place the proximal grooves, then the incisal offset.</li>
+      <li>Cut the ledge, then drill the pinhole with a twist drill parallel to the grooves, away from the pulp.</li>
+     </ol></div>
+     <div class="note"><p>Avoid on thin, translucent incisors, where the gold can show through as a grey shadow, and on young teeth with large pulps.</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="plate wide" id="p5">
+   <div class="ph">
+    <div><span class="no">Plate 5 of 8</span><h3>Cast gold MOD onlay, mandibular first molar</h3></div>
+    <p>An inlay with its cusps capped. Boxes and an isthmus give the retention, and a shoulder on the functional buccal cusps gives gold the bulk it needs where the bite lands.</p>
+   </div>
+   <div class="pbody">
+    <div class="sheet">
+     <div class="views three" data-views="p5o,p5bl,p5md">
+      <div class="key"><dl>
+       <div><dt>A</dt><dd>Proximal box with gingival bevel of about 30°</dd></div>
+       <div><dt>B</dt><dd>Isthmus and axial walls, each tapering 2–5°</dd></div>
+       <div><dt>C</dt><dd>Flares of the box walls onto the proximal surfaces</dd></div>
+       <div><dt>D</dt><dd>Shoulder (collar) and bevel on the buccal functional cusps</dd></div>
+      </dl></div>
+     </div>
+    </div>
+    <div class="spec">
+     <div><h4>Reduction</h4><table class="rt">
+      <tr><th>Buccal (functional) cusps</th><td>1.5 mm</td></tr>
+      <tr><th>Lingual cusps</th><td>1.0 mm</td></tr>
+      <tr><th>Wall taper</th><td>2–5° per wall</td></tr>
+      <tr><th>Gingival bevel</th><td>about 30°</td></tr>
+     </table></div>
+     <div><h4>Key steps</h4><ol>
+      <li>Cut the occlusal outline and isthmus, then extend into both boxes.</li>
+      <li>Cap the cusps; add the shoulder and bevel on the buccal cusps.</li>
+      <li>Flare the box walls and bevel the gingival floors.</li>
+      <li>Check for undercuts with a mirror before the impression.</li>
+     </ol></div>
+     <div class="note"><p>Gold wears at a rate close to enamel and can be burnished to a fine margin, which is why this design still lasts for decades in careful hands.</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="plate wide" id="p6">
+   <div class="ph">
+    <div><span class="no">Plate 6 of 8</span><h3>Bonded ceramic overlay, mandibular first molar</h3></div>
+    <p>The adhesive version of the onlay. Geometry only has to guide seating, because the bond holds the restoration. What matters instead is even ceramic thickness, rounded internal angles and margins in enamel.</p>
+   </div>
+   <div class="pbody">
+    <div class="sheet">
+     <div class="views three" data-views="p6bl,p6md,p6c">
+      <div class="key"><dl>
+       <div><dt>A</dt><dd>Butt-joint margin, no bevel</dd></div>
+       <div><dt>B</dt><dd>Rounded internal angles, divergent walls of about 6–10°</dd></div>
+       <div><dt>C</dt><dd>Immediate dentin sealing on freshly cut dentin</dd></div>
+       <div><dt>D</dt><dd>Deep margin elevation: composite lifts a subgingival margin</dd></div>
+       <div><dt>E</dt><dd>Supragingival margin in enamel</dd></div>
+      </dl></div>
+     </div>
+    </div>
+    <div class="spec">
+     <div><h4>Reduction</h4><table class="rt">
+      <tr><th>Cusp coverage, lithium disilicate</th><td>1.5–2 mm</td></tr>
+      <tr><th>Isthmus width and depth</th><td>at least 1.5–2 mm</td></tr>
+      <tr><th>Cover a cusp when its wall is under</th><td>about 2 mm</td></tr>
+     </table></div>
+     <div><h4>Key steps</h4><ol>
+      <li>Remove old restorations and caries; fill undercuts with composite instead of cutting them out.</li>
+      <li>Seal exposed dentin straight away (immediate dentin sealing).</li>
+      <li>Elevate any deep proximal margin with composite under rubber dam.</li>
+      <li>Reduce cusps by anatomy, finish butt joints, round every internal angle.</li>
+     </ol></div>
+     <div class="note"><p>Bevels and feather edges leave thin ceramic that chips. A butt joint keeps the ceramic edge thick and puts the margin at a right angle to the bond.</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="plate" id="p7">
+   <div class="ph">
+    <div><span class="no">Plate 7 of 8</span><h3>Occlusal veneer, eroded or worn molar</h3></div>
+    <p>Also called a table-top. A thin bonded shell over the occlusal surface, with no retention form at all. It restores worn or eroded teeth, and lost vertical dimension, while removing almost nothing.</p>
+   </div>
+   <div class="pbody">
+    <div class="sheet">
+     <div class="views" data-views="p7,p7md">
+      <div class="key"><dl>
+       <div><dt>A</dt><dd>Light chamfer or butt margin kept in enamel</dd></div>
+       <div><dt>B</dt><dd>Reduction that follows the cusp anatomy, so the shell has even thickness</dd></div>
+       <div><dt>C</dt><dd>Sharp enamel edges rounded; no axial reduction</dd></div>
+      </dl></div>
+     </div>
+    </div>
+    <div class="spec">
+     <div class="thick"><h4>Typical shell thickness</h4>
+      <div class="rrow"><span>Lithium disilicate</span><div class="track"><i style="left:30%;width:30%;background:var(--cobalt)"></i></div><b>about 0.6–1.2 mm</b></div>
+      <div class="rrow"><span>CAD/CAM composite</span><div class="track"><i style="left:50%;width:25%;background:var(--red)"></i></div><b>about 1.0–1.5 mm</b></div>
+      <p class="src">Scale 0–2 mm. Bonded lithium disilicate has been tested as thin as 0.3–0.6 mm in the laboratory (Sasse et al., 2015); fatigue behaviour of composite and ceramic shells compared by Magne et al., 2010.</p>
+     </div>
+     <div><h4>Selection</h4><ol>
+      <li>Wear, erosion or a planned increase in vertical dimension.</li>
+      <li>Enough enamel at the margins; dentin sealed if exposed.</li>
+      <li>Parafunction controlled, with a night guard afterwards.</li>
+     </ol></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="plate wide" id="p8">
+   <div class="ph">
+    <div><span class="no">Plate 8 of 8</span><h3>Laminate veneers, maxillary central incisor, four designs</h3></div>
+    <p>The anterior partial coverage restoration. The four classic designs differ only at the incisal edge, and that edge decides how load reaches the ceramic.</p>
+   </div>
+   <div class="pbody">
+    <div class="sheet">
+     <div class="views four" data-views="p8w,p8f,p8b,p8o">
+      <div class="key"><dl>
+       <div><dt>A</dt><dd>Window: incisal enamel kept; most conservative, but the margin sits in the visible incisal third</dd></div>
+       <div><dt>B</dt><dd>Feather: reduced to the incisal edge without shortening it; the thin edge is fragile</dd></div>
+       <div><dt>C</dt><dd>Bevel: a labio-incisal bevel, slight shortening</dd></div>
+       <div><dt>D</dt><dd>Incisal overlap: 1.5–2 mm shorter with a lingual chamfer; a definite seat and room to change the edge</dd></div>
+      </dl></div>
+     </div>
+    </div>
+    <div class="spec">
+     <div><h4>Facial reduction</h4><table class="rt">
+      <tr><th>Cervical third</th><td>0.3–0.5 mm</td></tr>
+      <tr><th>Middle third</th><td>0.5–0.7 mm</td></tr>
+      <tr><th>Incisal third</th><td>about 0.7 mm</td></tr>
+      <tr><th>Incisal reduction, overlap</th><td>1.5–2 mm</td></tr>
+     </table></div>
+     <div><h4>Key steps</h4><ol>
+      <li>Wax-up and mock-up first; cut depth grooves through the mock-up, not the tooth's own contour.</li>
+      <li>Reduce in two planes to follow the facial curvature.</li>
+      <li>Extend proximally to just short of the contact, or through it to close a diastema.</li>
+      <li>Chamfer margin at or just above the gingiva.</li>
+     </ol></div>
+     <div class="note"><p>Stay in enamel. Bonding to a mostly-dentin surface is far less predictable, and a shell bonded to enamel becomes part of a stiff, strong unit with the tooth.</p></div>
+    </div>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<section class="band" id="choose" style="background:var(--soft)">
+ <div class="wrap">
+  <div class="lede">
+   <h2>Choosing a design in two questions</h2>
+   <p>Start with the wall you want to keep, then decide whether you can bond reliably. The remaining choice follows from the tooth and the defect.</p>
+  </div>
+  <div class="route">
+   <div class="q">Is the facial wall sound, caries-free and worth keeping for appearance?<small>No: a complete crown is the honest answer. Yes: go on.</small></div>
+   <div class="q">Can you bond reliably, with enamel at most margins and rubber-dam isolation?<small>Yes: the adhesive lane. No, or a metal bridge retainer is needed: the cast lane.</small></div>
+   <div class="lanes">
+    <div class="lane">
+     <h4>Adhesive lane</h4>
+     <ol>
+      <li><span>Worn or eroded, otherwise intact posterior tooth</span><b><a href="#p7">Occlusal veneer</a></b></li>
+      <li><span>Anterior shape or colour change with enough enamel</span><b><a href="#p8">Laminate veneer</a></b></li>
+      <li><span>Posterior defect with cusp walls under about 2 mm</span><b><a href="#p6">Bonded overlay</a></b></li>
+      <li><span>Root-filled molar with a wide pulp chamber and short crown</span><b>Endocrown</b></li>
+     </ol>
+    </div>
+    <div class="lane c">
+     <h4>Cast lane</h4>
+     <ol>
+      <li><span>Premolar or canine with an intact buccal surface</span><b><a href="#top">Three-quarter crown</a></b></li>
+      <li><span>Molar with a sound mesiobuccal surface</span><b><a href="#p2">Seven-eighths crown</a></b></li>
+      <li><span>Mesially tilted molar abutment, sound distal</span><b><a href="#p3">Proximal half crown</a></b></li>
+      <li><span>Anterior retainer with intact labial surface</span><b><a href="#p4">Pin-modified ¾ crown</a></b></li>
+      <li><span>MOD lesion with weakened cusps</span><b><a href="#p5">Gold MOD onlay</a></b></li>
+     </ol>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="errors">
+ <div class="wrap">
+  <div class="lede">
+   <h2>Errors that make a partial coverage restoration fail</h2>
+   <p>Most failures trace back to one feature cut in the wrong place, at the wrong angle, or not cut at all.</p>
+  </div>
+  <div class="scroll">
+   <table class="err stack">
+    <thead><tr><th>Error</th><th>What happens</th><th>How to prevent it</th></tr></thead>
+    <tbody id="errBody"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="check" style="background:var(--soft)">
+ <div class="wrap">
+  <div class="lede">
+   <h2>Self-check</h2>
+   <p>Eight questions on the plates above. Pick an answer to see the reasoning.</p>
+  </div>
+  <div class="score"><span>Score</span><b id="sc">0 / 0</b><button class="reset" id="reset" type="button">Start again</button></div>
+  <div class="qz" id="quiz"></div>
+ </div>
+</section>
+
+<section class="band" id="refs">
+ <div class="wrap">
+  <h2 style="margin-bottom:20px">References</h2>
+  <ol class="refs">
+   <li>Shillingburg HT, Sather DA, Wilson EL, et al. <i>Fundamentals of Fixed Prosthodontics</i>. 4th ed. Chicago: Quintessence; 2012.</li>
+   <li>Rosenstiel SF, Land MF, Fujimoto J. <i>Contemporary Fixed Prosthodontics</i>. 5th ed. St Louis: Elsevier; 2016.</li>
+   <li>Goodacre CJ, Campagni WV, Aquilino SA. Tooth preparations for complete crowns: an art form based on scientific principles. <i>J Prosthet Dent</i>. 2001;85(4):363–376.</li>
+   <li>Edelhoff D, Sorensen JA. Tooth structure removal associated with various preparation designs for anterior teeth. <i>J Prosthet Dent</i>. 2002;87(5):503–509.</li>
+   <li>Edelhoff D, Sorensen JA. Tooth structure removal associated with various preparation designs for posterior teeth. <i>Int J Periodontics Restorative Dent</i>. 2002;22(3):241–249.</li>
+   <li>Magne P, Belser U. <i>Bonded Porcelain Restorations in the Anterior Dentition: A Biomimetic Approach</i>. Chicago: Quintessence; 2002.</li>
+   <li>Gürel G. <i>The Science and Art of Porcelain Laminate Veneers</i>. Chicago: Quintessence; 2003.</li>
+   <li>Magne P, Kim TH, Cascione D, Donovan TE. Immediate dentin sealing improves bond strength of indirect restorations. <i>J Prosthet Dent</i>. 2005;94(6):511–519.</li>
+   <li>Magne P, Spreafico RC. Deep margin elevation: a paradigm shift. <i>Am J Esthet Dent</i>. 2012;2(2):86–96.</li>
+   <li>Veneziani M. Posterior indirect adhesive restorations: updated indications and the Morphology Driven Preparation Technique. <i>Int J Esthet Dent</i>. 2017;12(2):204–230.</li>
+   <li>Bindl A, Mörmann WH. Clinical evaluation of adhesively placed Cerec endo-crowns after 2 years: preliminary results. <i>J Adhes Dent</i>. 1999;1(3):255–265.</li>
+   <li>Magne P, Schlichting LH, Maia HP, Baratieri LN. In vitro fatigue resistance of CAD/CAM composite resin and ceramic posterior occlusal veneers. <i>J Prosthet Dent</i>. 2010;104(3):149–157.</li>
+   <li>Sasse M, Krummel A, Klosa K, Kern M. Influence of restoration thickness and dental bonding surface on the fracture resistance of full-coverage occlusal veneers made from lithium disilicate ceramic. <i>Dent Mater</i>. 2015;31(8):907–915.</li>
+  </ol>
+  <p class="src" style="margin-top:16px">Check volume and page details against your library database and your course's citation style before submitting.</p>
+ </div>
+</section>
+</main>
+
+<footer class="foot band">
+ <div class="wrap"><p>Drawings are schematic teaching illustrations, not to scale. Reduction figures are the commonly taught values; follow your course's protocols and the material manufacturer's instructions in the clinic.</p></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ch=d=>`<path class="co" d="${d}"/><path class="ci" d="${d}"/>`;
+const arrow=(x1,y1,x2,y2,t,lx,ly,an)=>`<line class="arr" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="MK"/><text x="${lx}" y="${ly}" text-anchor="${an||'start'}">${t}</text>`;
+
+const PM_OCC='M160 78 C200 78 228 92 232 125 C236 160 232 200 222 228 C210 256 188 264 160 264 C132 264 110 256 98 228 C88 200 84 160 88 125 C92 92 120 78 160 78 Z';
+const PM_SEC='M82 230 C68 200 66 160 76 128 C86 98 100 74 115 58 C128 78 146 102 160 112 C174 100 192 84 208 74 C228 92 244 122 249 155 C253 185 248 212 238 230 L230 330 L94 330 Z';
+const PM_BUC='M110 230 C100 200 92 160 90 130 L92 110 C120 96 140 82 160 70 C180 82 200 96 228 110 L230 130 C228 160 220 200 210 230 L200 330 L120 330 Z';
+const MX_OCC='M88 80 C130 70 200 72 238 84 C258 92 262 120 256 160 C250 210 240 252 214 266 C180 276 120 276 96 262 C70 246 62 200 66 150 C68 116 70 88 88 80 Z';
+const MX_BUC='M80 230 C70 190 66 150 70 120 L74 104 C90 92 104 84 118 80 C130 90 146 100 160 104 C174 98 188 88 204 82 C220 90 236 98 248 106 L250 122 C254 150 250 190 240 230 L234 270 L226 330 L196 330 L180 270 L140 270 L124 330 L94 330 L86 270 Z';
+const MD_OCC='M80 92 C130 80 200 80 244 92 C262 100 264 130 262 170 C260 214 254 248 232 258 C190 266 130 266 88 258 C66 248 60 214 58 170 C58 130 62 100 80 92 Z';
+const MD_BUC='M84 222 C74 190 70 150 74 118 L78 102 C92 92 104 86 116 84 C128 92 140 96 150 94 C162 88 176 84 190 86 C204 92 214 96 224 94 C236 96 246 104 250 114 C254 150 250 190 240 222 L232 262 L228 330 L196 330 L182 262 L142 262 L128 330 L96 330 L92 262 Z';
+const BL='M86 226 C70 200 66 160 74 124 C82 100 94 86 110 80 C126 92 144 104 160 112 C176 100 194 84 210 70 C226 80 240 104 246 136 C252 170 248 200 238 226 L230 330 L96 330 Z';
+const BL_D='M94 226 C84 200 82 166 88 138 C94 118 104 108 112 102 C128 114 146 124 160 130 C174 122 190 108 204 96 C218 110 228 130 232 152 C236 180 232 206 226 226 L220 330 L104 330 Z';
+const BL_P='M128 230 C126 190 136 160 146 172 C154 160 166 160 174 172 C184 160 194 190 192 230 L184 330 L136 330 Z';
+const BL_G=['M8 340 L8 252 C40 242 68 238 90 244 L98 340 Z','M312 340 L312 252 C280 242 254 238 236 244 L228 340 Z'];
+const MD='M64 220 C58 180 56 130 62 100 C70 86 80 80 92 78 C104 74 112 84 124 88 C140 78 150 74 160 76 C172 74 182 82 196 88 C208 82 220 76 230 78 C244 82 258 90 260 104 C264 140 262 180 256 220 L250 250 L236 330 L206 330 L190 262 L134 262 L118 330 L88 330 L72 250 Z';
+const MD_D='M72 220 C68 180 68 130 74 108 C100 100 130 104 160 106 C190 104 220 100 246 108 C252 130 252 180 248 220 L240 250 L228 330 L210 330 L196 258 L128 258 L112 330 L94 330 L80 250 Z';
+const MD_P='M110 236 C108 196 114 162 126 170 C140 160 180 160 194 170 C206 162 212 196 210 236 L200 250 L192 312 L184 252 L136 252 L128 312 L120 250 Z';
+const MD_G=['M8 340 L8 250 C30 238 50 232 68 236 L80 340 Z','M312 340 L312 250 C290 238 270 232 254 236 L242 340 Z'];
+const INC='M100 250 C90 200 98 120 136 36 L148 38 C156 70 160 110 170 146 C186 172 214 190 214 222 C214 236 210 244 206 250 L196 340 L112 340 Z';
+const INC_TAIL='C186 172 214 190 214 222 C214 236 210 244 206 250 L196 340 L112 340 Z';
+const INC_D='M112 250 C104 200 112 130 140 64 C148 96 152 126 160 156 C178 184 200 200 202 226 C202 238 198 246 196 250 L188 340 L120 340 Z';
+const INC_P='M146 250 C144 210 146 170 150 140 C156 170 162 210 162 250 L160 340 L150 340 Z';
+const ANT_G=['M8 340 L8 266 C40 256 72 250 104 256 L114 340 Z','M312 340 L312 266 C280 256 240 250 210 256 L198 340 Z'];
+const LAB='M100 250 Q106 248 105 238 C98 200 106 128 132 72';
+const BRK='<path class="thin" d="M96 330 Q112 322 128 330 T160 330 T192 330 T228 330"/>';
+
+const V={
+h1:{cap:'Occlusal view, buccal at top, mesial at left',surf:1,orig:PM_OCC,
+ prep:'M160 78 C200 78 228 92 232 118 L224 119 Q211 125 221 134 C222 165 218 200 210 222 C198 244 182 252 160 252 C138 252 122 244 110 222 C102 200 98 165 99 134 Q109 125 96 119 L88 118 C92 92 120 78 160 78 Z',
+ keep:'<path class="enam" d="M88 118 C92 92 120 78 160 78 C200 78 228 92 232 118 L224 119 C214 104 190 98 160 98 C130 98 106 104 96 119 Z"/><path class="edge" d="M96 119 C106 104 130 98 160 98 C190 98 214 104 224 119"/>',
+ ex:ch('M104 132 C125 141 140 143 160 143 C180 143 195 141 216 132')+'<path class="thin" d="M122 198 C140 192 180 192 198 198"/><path class="thin" d="M114 224 C134 240 186 240 206 224"/>',
+ tags:[[219,128,278,96,'A'],[196,142,282,182,'B'],[160,98,160,40,'C'],[160,236,160,302,'D'],[106,214,44,240,'E']]},
+h2:{cap:'Mesial section, buccal at left',orig:PM_SEC,
+ prep:'M82 230 C68 200 66 160 76 128 C84 104 92 88 100 78 L118 84 L131 99 L135 108 L141 106 L160 132 L204 106 L230 130 L233 212 Q234 222 241 225 L238 230 L230 330 L94 330 Z',
+ dentin:'M92 228 C84 200 84 160 92 135 C100 112 110 100 118 92 C132 112 146 130 160 140 C174 128 188 116 200 108 C216 126 226 150 230 175 C233 200 230 215 226 228 L222 330 L104 330 Z',
+ pulp:'M140 230 C138 196 142 170 148 160 C152 172 156 176 160 176 C164 176 168 172 172 160 C178 170 182 196 180 230 L172 330 L148 330 Z',
+ ex:BRK,gum:['M8 340 L8 258 C40 248 70 244 88 248 L96 340 Z','M312 340 L312 258 C282 248 252 244 236 248 L228 340 Z'],
+ dims:[[206,76,204,104,'1.5 mm',258,64],[146,95,146,113,'1.0 mm',178,42]],
+ tags:[[108,80,52,60,'C'],[134,106,52,124,'B'],[218,118,282,128,'D'],[238,220,282,236,'E']]},
+h3:{cap:'Buccal view, grooves shown as hidden lines',orig:PM_BUC,
+ prep:'M110 230 C100 200 92 160 90 130 L93 115 C120 101 140 88 160 77 C180 88 200 101 227 115 L230 130 C228 160 220 200 210 230 L200 330 L120 330 Z',
+ ex:'<path class="hid" d="M102 118 L108 224"/><path class="hid" d="M218 118 L212 224"/><path class="hid" d="M108 224 C140 232 180 232 212 224"/>',
+ sx:'<line class="ax" x1="160" y1="16" x2="160" y2="334"/>'+arrow(184,64,184,18,'path of withdrawal',192,30),
+ gum:['M8 340 L8 262 C50 250 90 244 116 250 L122 340 Z','M312 340 L312 262 C270 250 230 244 204 250 L198 340 Z'],
+ tags:[[215,170,274,170,'A'],[126,100,58,84,'C']]},
+p2o:{cap:'Occlusal view, buccal at top, mesial at left',surf:1,orig:MX_OCC,
+ prep:'M160 73 Q168 88 176 84 C210 86 238 92 244 110 C250 130 246 170 240 210 C232 244 214 254 196 258 C170 264 126 264 106 252 C84 238 78 200 80 160 C80 140 80 124 82 118 Q94 112 82 106 L72 104 C74 92 78 84 88 80 C110 76 140 73 160 73 Z',
+ keep:'<path class="enam" d="M72 104 C74 92 78 84 88 80 C110 76 140 73 160 73 L163 85 C140 87 108 91 86 99 L80 106 Z"/><path class="edge" d="M80 106 L86 99 C108 91 140 87 163 85"/>',
+ ex:'<path class="thin" d="M104 238 C130 252 190 252 220 236"/><path class="thin" d="M100 162 C140 170 180 160 228 172"/><path class="thin" d="M122 214 L198 124"/>',
+ tags:[[168,86,214,32,'A'],[88,110,30,92,'B'],[118,84,92,30,'C'],[244,170,294,170,'D'],[160,250,160,306,'E']]},
+p2b:{cap:'Buccal view, mesial at left',surf:1,orig:MX_BUC,
+ prep:'M80 230 C70 190 66 150 70 120 L74 104 C90 92 104 84 118 80 C130 90 146 100 160 106 C174 112 186 104 204 100 C218 104 232 110 240 118 C244 150 240 190 232 216 Q230 226 240 230 L234 270 L226 330 L196 330 L180 270 L140 270 L124 330 L94 330 L86 270 Z',
+ keep:'<path class="enam" d="M80 230 C70 190 66 150 70 120 L74 104 C90 92 104 84 118 80 C130 90 146 100 160 106 L160 216 L84 222 Z"/>',
+ ex:ch('M160 112 L160 212')+'<path class="thin" d="M164 216 L232 216"/><path class="hid" d="M80 112 L84 222"/>',
+ sx:arrow(40,70,40,18,'path of withdrawal',48,30),
+ gum:['M8 340 L8 262 C40 250 66 244 84 250 L92 340 Z','M312 340 L312 262 C280 250 256 244 238 250 L232 340 Z'],
+ dims:[[204,83,204,99,'1.0 mm',216,64]],
+ tags:[[163,170,288,150,'A'],[200,216,288,206,'D'],[100,170,34,170,'C']]},
+p3b:{cap:'Buccal view of a mesially tipped molar, mesial at left',surf:1,orig:MD_BUC,tf:'rotate(-18 160 300)',
+ prep:'M84 222 Q90 216 86 208 C80 180 80 150 84 124 C96 112 110 106 120 104 C132 110 142 112 152 110 C164 106 178 102 192 104 C206 108 220 110 232 110 L240 100 C244 104 248 108 250 114 C254 150 250 190 240 222 L232 262 L228 330 L196 330 L182 262 L142 262 L128 330 L96 330 L92 262 Z',
+ keep:'<path class="enam" d="M238 119 L209 209 L240 222 C250 190 254 150 250 114 C248 108 244 104 240 100 Z"/>',
+ ex:'<path class="thin" d="M86 212 Q150 214 209 209"/><line class="ax" x1="160" y1="0" x2="160" y2="330"/>',
+ sx:ch('M178 108 L178 194')+arrow(266,84,266,22,'path of withdrawal',258,16,'end')+'<text x="74" y="18">long axis</text>',
+ gum:['M8 340 L8 272 C30 262 50 258 66 262 L104 340 Z','M312 340 L312 236 C270 220 236 214 216 220 L204 340 Z'],
+ tags:[[178,150,290,150,'A'],[114,224,36,214,'B'],[200,165,292,196,'C']]},
+p3o:{cap:'Occlusal view, buccal at top, mesial at left',surf:1,orig:MD_OCC,
+ prep:'M222 104 Q218 94 230 88 C248 92 262 104 262 140 C264 190 258 240 236 256 L230 262 Q218 256 222 248 C190 252 130 252 98 246 C78 238 72 210 70 170 C70 132 74 110 92 104 C130 98 190 98 222 104 Z',
+ keep:'<path class="enam" d="M230 88 C248 92 262 104 262 140 C264 190 258 240 236 256 L230 262 L236 246 C248 230 252 196 252 160 C252 126 246 106 232 98 Z"/>',
+ ex:ch('M232 112 C242 132 244 156 244 176 C244 198 242 220 232 240')+'<path class="thin" d="M100 175 L220 175"/>',
+ tags:[[222,104,270,46,'A'],[222,248,270,304,'A'],[244,176,298,176,'C'],[72,170,26,170,'B']]},
+p4l:{cap:'Lingual view, mesial at left',surf:1,
+ orig:'M118 240 C104 200 96 160 100 120 C102 100 120 88 160 52 C200 88 218 100 220 120 C224 160 216 200 202 240 L190 330 L130 330 Z',
+ prep:'M118 240 C106 200 100 160 104 122 C108 106 124 92 160 62 C196 92 212 106 216 122 C220 160 214 200 202 240 L190 330 L130 330 Z',
+ ex:ch('M112 126 L116 224')+ch('M208 126 L204 224')+ch('M116 118 C130 104 146 90 160 78 C174 90 190 104 204 118')+'<path class="deepf" d="M144 196 L176 196 L178 212 L142 212 Z"/><circle class="pin" cx="160" cy="204" r="4.5"/><path class="thin" d="M118 232 C140 242 180 242 202 232"/>',
+ gum:['M8 340 L8 262 C50 250 92 244 122 250 L130 340 Z','M312 340 L312 262 C270 250 228 244 198 250 L190 340 Z'],
+ tags:[[114,175,54,175,'A'],[188,100,248,62,'B'],[164,204,262,196,'C'],[190,238,266,232,'D']]},
+p4s:{cap:'Mesial section, labial at left',
+ orig:'M98 250 C86 210 88 150 100 100 C106 74 112 56 122 40 C136 64 146 96 156 126 C172 150 206 172 210 202 C212 226 206 240 200 250 L188 340 L110 340 Z',
+ prep:'M98 250 C86 210 88 150 100 100 C106 74 112 56 122 40 L128 56 C134 84 140 106 146 124 L158 138 L147 186 L178 190 C190 192 204 200 210 214 C210 232 205 242 200 250 L188 340 L110 340 Z',
+ dentin:'M108 250 C98 210 100 150 110 104 C114 86 118 72 122 64 C130 86 136 108 144 130 C162 156 194 178 198 204 C200 226 196 240 192 250 L180 340 L118 340 Z',
+ pulp:'M120 250 C118 200 122 150 126 118 C132 150 136 200 136 250 L132 340 L124 340 Z',
+ ex:'<path class="hid" d="M161 188 L169 188 L160 228 L152 228 Z"/>',
+ sx:arrow(262,210,290,88,'path of withdrawal',306,72,'end'),
+ gum:['M8 340 L8 266 C40 256 72 250 100 256 L112 340 Z','M312 340 L312 266 C280 256 236 250 206 256 L190 340 Z'],
+ dims:[[134,96,146,94,'0.7 mm',62,96,'end']],
+ tags:[[153,162,232,150,'A'],[157,214,250,226,'C'],[125,48,62,32,'B']]},
+p5o:{cap:'Occlusal view, buccal at top, mesial at left',surf:1,orig:MD_OCC,
+ prep:'M80 92 C130 80 200 80 244 92 C262 100 264 120 263 136 L248 146 L246 200 L262 210 C260 230 254 248 232 258 C190 266 130 266 88 258 C66 248 60 230 59 210 L74 200 L76 146 L60 136 C60 118 64 100 80 92 Z',
+ ex:'<path class="deepf" d="M76 146 L102 146 L108 160 L212 160 L218 146 L248 146 L246 200 L218 200 L212 186 L108 186 L102 200 L74 200 Z"/><path class="thin" d="M84 106 C130 98 200 98 240 106"/><path class="thin" d="M86 244 C130 252 200 252 238 244"/>',
+ tags:[[88,190,28,226,'A'],[160,173,160,300,'B'],[68,140,28,108,'C'],[200,100,252,40,'D']]},
+p5bl:{cap:'Buccolingual section, buccal at left',orig:BL,
+ prep:'M86 226 C70 200 66 160 70 146 L80 144 L84 128 L108 106 L134 122 L138 142 L182 142 L186 124 L208 90 L232 104 C240 116 244 128 246 136 C252 170 248 200 238 226 L230 330 L96 330 Z',
+ dentin:BL_D,pulp:BL_P,ex:BRK,gum:BL_G,
+ dims:[[111,82,109,104,'1.5 mm',62,52,'end'],[211,72,209,89,'1.0 mm',250,48]],
+ tags:[[78,144,28,170,'D'],[160,142,160,196,'B']]},
+p5md:{cap:'Mesiodistal section, mesial at left',orig:MD,
+ prep:'M64 220 C62 210 61 202 61 196 L70 188 L92 188 L94 140 L226 140 L228 188 L250 188 L258 197 C258 206 257 214 256 220 L250 250 L236 330 L206 330 L190 262 L134 262 L118 330 L88 330 L72 250 Z',
+ dentin:MD_D,pulp:MD_P,gum:MD_G,
+ tags:[[65,192,24,160,'A'],[93,165,40,112,'B'],[254,192,296,160,'A']]},
+p6bl:{cap:'Buccolingual section, buccal at left',orig:BL,
+ prep:'M86 226 C70 200 66 160 70 146 L88 146 Q96 146 98 138 L108 114 Q114 104 124 110 L142 124 Q148 128 154 128 L168 128 Q174 128 180 124 L198 106 Q206 98 214 104 L228 116 Q232 122 240 122 L246 136 C252 170 248 200 238 226 L230 330 L96 330 Z',
+ dentin:BL_D,pulp:BL_P,gum:BL_G,
+ ex:BRK+'<path class="ids" d="M100 134 L108 116 Q114 106 124 112 L142 126 Q148 130 154 130 L168 130 Q174 130 180 126 L198 108 Q206 100 214 106 L226 117"/>',
+ dims:[[111,82,110,110,'1.5–2 mm',64,52,'end'],[211,72,209,100,'1.5–2 mm',248,46]],
+ tags:[[80,146,28,172,'A'],[154,129,160,200,'B'],[124,112,60,104,'C']]},
+p6md:{cap:'Mesiodistal section with a deep mesial margin',orig:MD,
+ prep:'M64 220 C66 228 68 234 70 236 L94 236 Q98 236 98 230 L98 146 Q98 140 104 140 L216 140 Q222 140 222 146 L222 192 Q222 196 228 196 L258 196 C258 206 257 214 256 220 L250 250 L236 330 L206 330 L190 262 L134 262 L118 330 L88 330 L72 250 Z',
+ dentin:MD_D,pulp:MD_P,
+ ex:'<path class="comp" d="M70 236 L94 236 Q98 236 98 230 L98 204 L62 204 C62 214 64 226 70 236 Z"/>',
+ gum:['M8 340 L8 240 C30 228 50 222 66 224 L80 340 Z','M312 340 L312 250 C290 238 270 232 254 236 L242 340 Z'],
+ tags:[[82,218,28,190,'D'],[240,196,292,166,'E'],[99,143,52,110,'B']]},
+p6c:{cap:'When to cover a cusp: a thin buccal wall is reduced, the thick lingual wall stays',orig:BL,
+ prep:'M86 226 C70 200 66 160 74 124 C82 100 94 86 110 80 Q104 90 104 100 L104 142 Q104 150 112 150 L184 150 Q192 150 192 142 L196 100 Q200 80 210 70 C226 80 240 104 246 136 C252 170 248 200 238 226 L230 330 L96 330 Z',
+ dentin:BL_D,pulp:BL_P,gum:BL_G,
+ ex:BRK+'<path class="plan" d="M70 146 L88 146 L98 118 L104 106"/>',
+ dims:[[70,128,103,128,'thin: cover',96,40,'end'],[194,128,244,128,'thick: keep',230,40]]},
+p7:{cap:'Buccolingual section, buccal at left',orig:BL,
+ prep:'M86 226 C70 200 66 160 74 124 L84 118 Q88 112 92 104 C98 96 104 94 110 94 C126 104 144 116 160 126 C176 116 192 98 210 86 C218 90 226 98 230 106 L238 112 C244 122 245 130 246 136 C252 170 248 200 238 226 L230 330 L96 330 Z',
+ dentin:BL_D,pulp:BL_P,gum:BL_G,ex:BRK,
+ dims:[[110,81,110,93,'0.5–1.0 mm',96,40,'end']],
+ tags:[[82,120,28,140,'A'],[160,125,160,196,'B'],[234,110,290,96,'C']]},
+p7md:{cap:'Mesiodistal section, mesial at left',orig:MD,dentin:MD_D,pulp:MD_P,gum:MD_G,
+ prep:'M64 220 C58 180 56 130 62 108 L70 104 C80 96 88 94 92 92 C104 88 112 98 124 102 C140 92 150 88 160 90 C172 88 182 96 196 102 C208 96 220 90 230 92 C242 96 250 100 252 108 L258 112 C262 140 262 180 256 220 L250 250 L236 330 L206 330 L190 262 L134 262 L118 330 L88 330 L72 250 Z',
+ tags:[[66,106,26,92,'A'],[160,90,160,40,'B']]},
+p8w:{cap:'Window',orig:INC,dentin:INC_D,pulp:INC_P,gum:ANT_G,
+ prep:LAB+' Q128 62 128 56 C130 50 132 44 136 36 L148 38 C156 70 160 110 170 146 '+INC_TAIL,tags:[[131,48,72,34,'A']]},
+p8f:{cap:'Feather',orig:INC,dentin:INC_D,pulp:INC_P,gum:ANT_G,
+ prep:LAB+' L141 37 L148 38 C156 70 160 110 170 146 '+INC_TAIL,tags:[[141,40,82,30,'B']]},
+p8b:{cap:'Bevel',orig:INC,dentin:INC_D,pulp:INC_P,gum:ANT_G,
+ prep:LAB+' L140 54 L153 58 C158 84 162 112 170 146 '+INC_TAIL,tags:[[146,56,212,40,'C']]},
+p8o:{cap:'Incisal overlap',orig:INC,dentin:INC_D,pulp:INC_P,gum:ANT_G,
+ prep:'M100 250 Q106 248 105 238 C98 200 106 124 128 78 L148 76 Q150 90 152 96 Q155 100 160 102 C164 120 166 134 170 146 '+INC_TAIL,
+ dims:[[138,38,138,76,'1.5–2 mm',72,58,'end']],tags:[[152,94,214,86,'D']]}
+};
+
+let N=0;
+const pat=id=>`<pattern id="h${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hb"/><line x1="0" y1="0" x2="0" y2="6" class="hl"/></pattern>`;
+function draw(v){
+ const id='x'+(N++),mk=`url(#m${id})`;
+ const dims=(v.dims||[]).map(([x1,y1,x2,y2,t,lx,ly,an='start'])=>{const mx=(x1+x2)/2,my=(y1+y2)/2,ex=an==='end'?lx+3:lx-3;return `<line class="ld" x1="${mx}" y1="${my}" x2="${ex}" y2="${ly-4}"/><line class="dm" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="${mk}" marker-end="${mk}"/><text x="${lx}" y="${ly}" text-anchor="${an}">${esc(t)}</text>`}).join('');
+ const tags=(v.tags||[]).map(([x,y,tx,ty,k])=>`<line class="ld" x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle class="pt" cx="${x}" cy="${y}" r="2.6"/><circle class="tg" cx="${tx}" cy="${ty}" r="11"/><text class="tk" x="${tx}" y="${ty+4.3}" text-anchor="middle">${k}</text>`).join('');
+ const gum=(v.gum||[]).map(d=>`<path class="gum" d="${d}"/>`).join('');
+ return `<svg viewBox="0 0 320 340" role="img" aria-label="${esc(v.cap)}"><defs>${pat(id)}<marker id="m${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="ah"/></marker><clipPath id="c${id}"><path d="${v.prep}"/></clipPath></defs>
+ <g${v.tf?` transform="${v.tf}"`:''}><path d="${v.orig}" fill="url(#h${id})"/><path d="${v.prep}" class="${v.surf?'surf':'enam'}"/>${v.dentin?`<g clip-path="url(#c${id})"><path class="dent" d="${v.dentin}"/><path class="pulp" d="${v.pulp}"/></g>`:''}${v.keep||''}<path class="edge" d="${v.prep}"/>${(v.ex||'').replaceAll('MK',mk)}<path class="ph" d="${v.orig}"/></g>${gum}${(v.sx||'').replaceAll('MK',mk)}${dims}${tags}</svg>`;
+}
+document.querySelectorAll('[data-views]').forEach(box=>{
+ const key=box.querySelector('.key');
+ box.dataset.views.split(',').forEach(k=>{const f=document.createElement('figure');f.innerHTML=draw(V[k])+`<figcaption>${esc(V[k].cap)}</figcaption>`;box.insertBefore(f,key)});
+});
+
+const BLK='M6 50 L6 10 L66 10 L66 50 Z',CUSP='M6 50 L6 30 L36 8 L66 30 L66 50 Z';
+const G=[
+['Proximal groove','A channel about 1 mm deep that stops the casting rotating or sliding off toward the uncovered side. Paired grooves share one path of withdrawal.',BLK,'M6 50 L6 10 L66 10 L66 50 L45 50 Q36 32 27 50 Z'],
+['Proximal box','A flat-floored recess with walls, used where caries or an old filling has already opened the proximal surface. Stronger than a groove.',BLK,'M6 50 L6 10 L46 10 L46 32 L66 32 L66 50 Z'],
+['Occlusal offset','A V-shaped trough on the buccal cusp that joins the grooves. The gold in it acts as a truss and stiffens the thin buccal margin.',BLK,'M6 50 L6 10 L28 10 L36 26 L44 10 L66 10 L66 50 Z'],
+['Flare','The groove or box wall opened out to the surface, so the margin ends on sound enamel that can be finished and burnished.',BLK,'M6 50 L6 10 L66 10 L66 50 L52 50 L42 34 L30 34 L20 50 Z'],
+['Functional cusp bevel','A wide bevel on the outer incline of the supporting cusp, giving metal its thickness where the bite lands.',CUSP,'M6 50 L6 32 L30 20 L42 20 L58 38 L66 42 L66 50 Z'],
+['Contra-bevel','A narrow bevel along the uncovered cusp edge that protects the enamel rim and lets gold wrap the cusp tip.',BLK,'M6 50 L6 22 L18 10 L66 10 L66 50 Z'],
+['Ledge and pinhole','A small ledge with a pinhole about 2 mm deep, parallel to the path of withdrawal, for anterior teeth where grooves are too short.',BLK,'M6 50 L6 10 L36 10 L36 20 L66 20 L66 50 Z','<path class="hid" d="M47 20 L54 20 L54 44 L47 44 Z"/>'],
+['Isthmus','The narrow link between the occlusal part and the boxes. For ceramics it must be at least about 1.5–2 mm wide and deep.',BLK,'M6 24 L6 10 L66 10 L66 24 Z M6 50 L6 36 L66 36 L66 50 Z'],
+['Chamfer','A curved finish line meeting the surface at an obtuse angle. The standard margin for cast partial coverage and veneers.',BLK,'M6 50 L6 10 L52 10 L52 36 Q52 48 66 50 Z'],
+['Shoulder or collar','A flat step on the functional cusp of an onlay that gives a bulk of material and a definite finish line.',BLK,'M6 50 L6 10 L50 10 L50 36 L66 36 L66 50 Z'],
+['Gingival bevel','A short bevel of about 30° on the floor of a gold box, so the margin can be burnished closed.',BLK,'M6 50 L6 10 L40 10 L40 34 L52 34 L66 46 L66 50 Z'],
+['Rounded butt joint','A flat margin with rounded internal angles for bonded ceramics. No bevels, so no thin ceramic edges.',BLK,'M6 50 L6 10 L42 10 L42 26 Q42 32 48 32 L66 32 L66 50 Z']
+];
+document.getElementById('gloss').innerHTML=G.map(([t,d,o,p,ex])=>{const id='g'+(N++);return `<div><svg viewBox="0 0 72 56" aria-hidden="true"><defs>${pat(id)}</defs><path d="${o}" fill="url(#h${id})"/><path d="${p}" class="enam"/><path d="${p}" class="edge"/>${ex||''}<path d="${o}" class="ph"/></svg><div><h4>${t}</h4><p>${d}</p></div></div>`}).join('');
+
+const C=[
+['Adhesive designs'],
+['Occlusal veneer',[2,0,0,1,1],'Bond only','0.5–1.0 mm in enamel','Light chamfer or butt','Lithium disilicate, CAD composite'],
+['Laminate veneer',[1,1,1,2,0],'Bond only','0.3–0.7 mm facial','Chamfer','Feldspathic, lithium disilicate'],
+['Bonded onlay or overlay',[2,1,1,1,1],'Bond, sealed dentin','1.5–2 mm occlusal','Rounded butt joint','Lithium disilicate, CAD composite'],
+['Endocrown',[2,1,1,1,1],'Pulp chamber, bond','About 2 mm occlusal','Butt joint','Lithium disilicate, CAD composite'],
+['Cast designs'],
+['Gold MOD onlay',[2,2,2,1,1],'Boxes, isthmus, shoulder','1.0 and 1.5 mm cusps','Bevels, 30° gingival bevel','Type III gold'],
+['Pin-modified ¾ crown',[1,2,2,0,2],'Grooves, incisal offset, pinhole','About 0.7 mm lingual','Chamfer','Gold'],
+['Three-quarter crown',[2,2,2,0,2],'Grooves, occlusal offset','1.0 and 1.5 mm','Chamfer, contra-bevel','Gold'],
+['Proximal half crown',[2,2,0,2,2],'Buccal and lingual grooves','1.0 and 1.5 mm','Chamfer','Gold, base metal'],
+['Seven-eighths crown',[2,2,2,1,2],'Mesial and buccal grooves','1.0 and 1.5 mm','Chamfer, contra-bevel','Gold'],
+['For comparison'],
+['Complete crown',[2,2,2,2,2],'All axial walls','1.0–2.0 mm','Chamfer or shoulder','Any']
+];
+const L=['O','M','D','B','L'],H=['Design','Coverage','Retention from','Typical reduction','Margin','Material'];
+document.getElementById('covBody').innerHTML=C.map(r=>r.length===1?`<tr class="grp"><td colspan="6">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td data-l="${H[1]}"><span class="dots" aria-label="${r[1].map((c,i)=>L[i]+' '+['intact','partly covered','covered'][c]).join(', ')}">${r[1].map((c,i)=>`<span><i class="d ${'npf'[c]}"></i>${L[i]}</span>`).join('')}</span></td>${r.slice(2).map((c,i)=>`<td data-l="${H[i+2]}">${c}</td>`).join('')}</tr>`).join('');
+
+const E=[
+['Grooves not parallel','The casting rocks or will not seat; the margins stay open.','Cut the first groove, then align the second against it with a mirror and a parallel-sided bur.'],
+['Groove too far buccal','A thin buccal plate of enamel breaks off, and gold shows.','Place the groove just lingual to the buccal-proximal line angle and flare buccally.'],
+['Grooves too short or over-tapered','Little resistance; the restoration lifts off lingually.','Keep grooves as long as the crown allows, with near-parallel walls.'],
+['No occlusal offset','The thin buccal margin flexes, opens and leaks.','Join the grooves with an offset about 1 mm deep.'],
+['No functional cusp bevel','Thin metal over the supporting cusp that wears through.','Bevel the outer incline of the functional cusp.'],
+['Bevel on a ceramic margin','A thin ceramic edge that chips.','Use a rounded butt joint for bonded ceramics.'],
+['Sharp internal angles under ceramic','Stress builds at the angle and the ceramic cracks.','Round every internal line angle.'],
+['Isthmus too narrow for ceramic','The restoration fractures at the isthmus.','Make it at least about 1.5–2 mm wide and deep, or overlay the cusps.'],
+['Veneer prep deep into dentin','Weaker bond, sensitivity, debonding.','Plan depth through a mock-up and stay in enamel.']
+];
+document.getElementById('errBody').innerHTML=E.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Error','What happens','Prevent it'][i]}">${c}</td>`).join('')}</tr>`).join('');
+
+const Q=[
+['On a maxillary premolar three-quarter crown, the proximal grooves are aligned with',['the buccal surface','the long axis of the tooth','the lingual surface','the occlusal plane'],1,'Posterior grooves follow the long axis. On anterior teeth they follow the incisal two-thirds of the labial surface instead.'],
+['The main job of the occlusal offset is to',['improve appearance','reduce the occlusal clearance needed','stiffen the casting by joining the grooves','provide a cement vent'],2,'The gold bar in the offset ties the two grooves together like a truss and stops the thin buccal margin from flexing.'],
+['A mesially tipped mandibular second molar with a sound distal surface is to be a bridge abutment. A good retainer is',['a proximal half crown','a laminate veneer','an occlusal veneer','a seven-eighths crown'],0,'The proximal half crown leaves the distal surface uncovered, so the tilted tooth need not be cut deep distally to match the other abutment.'],
+['Margins of a bonded lithium disilicate overlay are best finished as',['a 45° bevel','a feather edge','a rounded butt joint','a knife edge'],2,'A butt joint keeps the ceramic edge thick; bevels and feather edges leave thin ceramic that chips.'],
+['In an indirect bonded restoration, a cusp is usually reduced and covered when its remaining wall is thinner than about',['0.5 mm','1 mm','2 mm','4 mm'],2,'Walls under about 2 mm are prone to fracture, so they are reduced and covered by the restoration.'],
+['A pinhole in a pin-modified three-quarter crown is typically',['about 2 mm deep, 0.6–0.7 mm wide','about 5 mm deep, 1.5 mm wide','about 0.5 mm deep, 2 mm wide','drilled toward the pulp'],0,'About 2 mm deep in dentin, 0.6–0.7 mm wide, parallel to the path of withdrawal and away from the pulp.'],
+['Deep margin elevation means',['crown lengthening surgery','raising a subgingival margin with composite before the impression','lengthening the clinical crown orthodontically','adding a gingival bevel'],1,'A composite base lifts the proximal margin above the gingiva, so isolation, impression and bonding become possible.'],
+['An incisal overlap veneer shortens the incisal edge by about',['0.2 mm','0.5 mm','1.5–2 mm','4 mm'],2,'About 1.5–2 mm of incisal reduction, finished with a lingual chamfer, gives the ceramic a definite seat and room for the edge.']
+];
+const qz=document.getElementById('quiz'),sc=document.getElementById('sc');
+function quiz(){
+ qz.innerHTML=Q.map(([q,o,a,x],i)=>`<div class="qa"><h4>${i+1}. ${q}</h4><div class="opts">${o.map((t,j)=>`<button type="button" data-q="${i}" data-o="${j}">${t}</button>`).join('')}</div><p class="ex" hidden>${x}</p></div>`).join('');
+ sc.textContent='0 / 0';
+}
+qz.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=+b.dataset.q,j=+b.dataset.o,card=b.closest('.qa');
+ card.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.o===Q[i][2])x.classList.add('ok')});
+ if(j!==Q[i][2])b.classList.add('no');
+ card.querySelector('.ex').hidden=false;
+ const done=qz.querySelectorAll('.ex:not([hidden])').length,right=qz.querySelectorAll('.qa').length&&[...qz.querySelectorAll('.qa')].filter(c=>c.querySelector('.ok')&&!c.querySelector('.no')&&!c.querySelector('.ex').hidden).length;
+ sc.textContent=right+' / '+done;
+});
+document.getElementById('reset').addEventListener('click',quiz);
+quiz();
+
+document.querySelectorAll('.fld').forEach(f=>{
+ try{const s=localStorage.getItem('pcp-'+f.dataset.k);if(s)f.textContent=s}catch(e){}
+ f.addEventListener('input',()=>{try{localStorage.setItem('pcp-'+f.dataset.k,f.textContent)}catch(e){}});
+ f.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();f.blur()}});
+});
+}
+</script>
